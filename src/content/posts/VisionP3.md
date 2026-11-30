@@ -1,6 +1,8 @@
 ---
 title: "入圍放視作品"
 date: "2023-05-01"
+series: "Vision"
+part: 3
 hidden: true
 ---
 
@@ -36,23 +38,13 @@ hidden: true
 
 <blockquote class="artquote"><p>關卡-3 最終 BOSS : 玩家需要一次面對兩隻 Boss，兩隻 Boss 的攻擊會互相傷害到對方，玩家必須巧妙地調整站位，<br>這樣就能使兩方的攻擊互相打到對方，以此來擊敗兩位 Boss</p></blockquote>
 
-<p>&nbsp;<br>&nbsp;</p>
-
 ## 獲獎證明
 
 <strong class="ctitle">二元對立 ★ 2023 放視大賞_初選入圍</strong>  
 <img src="/images/VISION/放視大賞.webp" class="game" alt="honer" loading="lazy" decoding="async">
 
-<p>&nbsp;<br>&nbsp;</p>
-
 ## 相關連結
-
-<p>&nbsp;</p>
 
 <a class="dfont" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&amp;id=1fBc_h9TX4vzoj6x2wvGUw-SUc2WMt5Jl" download="">▶︎ 遊戲主體 ◀︎</a>  
 <a class="dfont" href="https://www.instagram.com/binary_opposition2023?igsh=MTVycjd0NzRkY3hydQ%3D%3D&amp;utm_source=qr" rel="noopener noreferrer" target="_blank">▶︎ IG ◀︎</a>  
 <img src="/images/loading.gif" alt="gif" class="aboutgif">
-
-<p>&nbsp;<br>&nbsp;</p>
-
-<div class="pagination"><a href="/2023/05/01/Vision/" class="page-link">1</a> <a href="/2023/05/01/VisionP2/" class="page-link">2</a> <a href="/2023/05/01/VisionP3/" class="page-link current">3</a></div>

@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoryLink from './CategoryLink.astro';
+import { color, excerptHtml, fmtDate, pageList, pageUrl, postUrl, slugify, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  current: number;
+  last: number;
+}
+const { posts, current, last } = Astro.props;
+const links = [
+  { href: 'https://github.com/1410822048', icon: 'fa-github' },
+  { href: 'https://discordapp.com/users/542600173986250762', icon: 'fa-discord' },
+  { href: 'https://steamcommunity.com/profiles/76561198802272388/', icon: 'fa-steam' },
+];
+---
+
+<Layout home title={current > 1 ? `第 ${current} 頁` : undefined}>
+  <div id="home-head">
+    <div id="home-background" style="background-image:url('/images/background.webp')"></div>
+    <div id="home-info">
+      <span class="loop"></span> <span class="loop"></span> <span class="loop"></span> <span class="loop"></span> <span class="info"><div class="wrap"><h1>HenRsの小窩</h1><h3></h3><h5>有關於『我』</h5></div></span>
+    </div>
+  </div>
+  <div id="home-posts-wrap">
+    <div id="home-posts">
+      {
+        posts.map((p) => (
+          <div class="post">
+            <a href={postUrl(p)}><h2 class="post-title">{p.data.title}</h2></a>
+            <div class="category-and-date">{p.data.category && <CategoryLink name={p.data.category} />}<span class="date"><span class="icon"><i class="fa-solid fa-calendar fa-fw"></i> </span>{fmtDate(p.data.date)}</span></div>
+            <div class="description"><div class="content" set:html={excerptHtml(p.rendered?.html)} /></div>
+            <div class="post-tags"><span class="icon"><i class="fa-solid fa-tags fa-fw"></i> </span>{p.data.tags.map((t) => <span class="tag"><a href={`/tags/${slugify(t)}/`} style={`color:${color(t)}`}>{t}</a> </span>)}</div>
+            <a href={postUrl(p)} class="go-post">閱讀全文</a>
+          </div>
+        ))
+      }
+      <nav class="page-current" aria-label="分頁">
+        {current > 1 && <a class="page-num" href={pageUrl(current - 1)} aria-label="上一頁"><i class="fa-solid fa-angle-left"></i></a>}
+        {pageList(current, last).map((n) => (n === null ? <span class="page-omit">…</span> : n === current ? <span class="current" aria-current="page">{n}</span> : <a class="page-num" href={pageUrl(n)}>{n}</a>))}
+        {current < last && <a class="page-num" href={pageUrl(current + 1)} aria-label="下一頁"><i class="fa-solid fa-angle-right"></i></a>}
+      </nav>
+    </div>
+    <div id="home-card">
+      <div id="card-style">
+        <div id="card-div">
+          <div class="avatar"><img src="/images/avatar-sm.webp" alt="avatar" width="280" height="260" /></div>
+          <div class="name">HenRs</div>
+          <div class="description"><p>HERE’S A NORMAL PERSON HENRS</p></div>
+          <div class="icon-links">{links.map((l) => <span class="icon-link"><a target="_blank" rel="noopener" href={l.href}><i class={`fa-brands ${l.icon} fa-fw`}></i> </a></span>)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -16,8 +16,6 @@ tags:
 
 <!-- more -->
 
-<p>&nbsp;</p>
-
 ## 動機與目的
 
 根據調查，許多台灣人每日使用網路的時間已高達 7 小時以上。網路服務的普及使得人們對網路的依賴日益增加，而 CAPTCHA 驗證碼的輸入過程卻成為了一種不便。因此，我們希望透過 YOLOv8 訓練 AI 模型，讓機器學習辨識驗證碼，藉此提高效率與準確性，進而改善使用者的登入體驗。
@@ -32,19 +30,13 @@ tags:
 2.  **模型訓練**：使用 YOLOv8 建立並訓練模型，進行模型優化與預測。
 3.  **成果展示**：在網站上擷取驗證碼，進行辨識並回傳結果。
 
-<p>&nbsp;</p>
-
 ![架構流程](https://cdn.jsdelivr.net/gh/1410822048/My-storehouse@main/PICT/YOLOV8/process.webp)
-
-<p>&nbsp;</p>
 
 ## 資料準備
 
 我們從 Kaggle 和 Roboflow 等平台蒐集了 6746 張驗證碼圖片，並將其分為 62 個類別。資料集進一步分為訓練集（5653 張）和驗證集（1093 張）。
 
 ![資料準備](https://cdn.jsdelivr.net/gh/1410822048/My-storehouse@main/PICT/YOLOV8/data.webp)
-
-<p>&nbsp;</p>
 
 ## 模型訓練
 
@@ -59,8 +51,6 @@ tags:
 在選擇 YOLOv8 作為我們的模型架構時，我們主要考慮了其高效能與輕量化的特性。YOLOv8 不僅在目標檢測任務中表現出色，還具有易於部署的優勢，這對於我們這種需要快速迭代的專案來說非常重要。此外，我們在數據準備階段使用了多種數據增強技術，包括旋轉、縮放和平移，以增加數據的多樣性，從而提升模型的泛化能力。
 
 為了進一步評估模型的性能，我們使用了多種評估指標，包括 Precision、Recall、F1 Score 和 mAP（mean Average Precision）。這些指標幫助我們更全面地了解模型在不同類別上的表現，並針對性地進行優化。
-
-<p>&nbsp;</p>
 
 ## 困難與挑戰
 
@@ -106,23 +96,15 @@ captcha = driver.find_element(By.XPATH, '//*[@id="BookingS1Form_homeCaptcha_pass
 captcha.screenshot("/Users/tingting/Downloads/t_cat/0.jpg")
 ```
 
-<p>&nbsp;</p>
-
 ## 成果展示
 
 經過多次優化，我們的模型在驗證碼辨識上取得了顯著的成果。我們將自動辨識驗證碼的功能應用在自己架設的網站和外部網站（如黑貓、高鐵購票）上，成功實現了省時又便利的目的。
 
-<p>&nbsp;</p>
-
 [![成果展示](https://cdn.jsdelivr.net/gh/1410822048/My-storehouse@main/PICT/YOLOV8/yolovideo.webp)](https://youtu.be/4GDzs4GVc9s)
-
-<p>&nbsp;</p>
 
 #### 未來改進方向
 
 未來，我們計劃進一步優化模型的性能，例如通過引入更大的數據集或更複雜的模型架構（如 YOLOv9）來提升辨識準確率。此外，我們也考慮將這項技術應用於其他類型的 CAPTCHA，如圖像選擇或滑動驗證，以擴展其應用場景。
-
-<p>&nbsp;</p>
 
 ## 結論
 

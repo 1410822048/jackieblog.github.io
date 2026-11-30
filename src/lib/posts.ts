@@ -24,7 +24,20 @@ export const currentGradient = 'linear-gradient(120deg,#9abbf7 0,#ffbbf4 100%)';
 export const listedPosts = async () =>
   (await getCollection('posts', (p) => !p.data.hidden)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-export const byName = (a: string, b: string) => a.localeCompare(b, 'zh-TW');
+/** Home page: posts per page; page 1 is "/", the rest "/page/N/" (same URLs Hexo used). */
+export const PAGE_SIZE = 10;
+export const pageUrl = (n: number) => (n === 1 ? '/' : `/page/${n}/`);
+/** Page numbers to show, null marking a "…" gap: first, last, and 2 either side of current (Hexo's paginator). */
+export const pageList = (current: number, last: number) => {
+  const out: (number | null)[] = [];
+  for (let n = 1; n <= last; n++) {
+    if (n === 1 || n === last || Math.abs(n - current) <= 2) out.push(n);
+    else if (out.at(-1) !== null) out.push(null);
+  }
+  return out;
+};
+
+export const byName =(a: string, b: string) => a.localeCompare(b, 'zh-TW');
 
 export const allTags = (posts: Post[]) => [...new Set(posts.flatMap((p) => p.data.tags))].sort(byName);
 // Hexo listed categories in creation order, i.e. first appearance when reading post files alphabetically.

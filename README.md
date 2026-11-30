@@ -11,6 +11,7 @@ https://jackieblog.vercel.app, and pushing any other branch gives a preview URL.
 npm install        # once
 npm run dev        # local preview with live reload: http://localhost:4321
 npm run build      # build into dist/
+npm run check      # type-check .astro/.ts files before pushing
 ```
 
 ## Writing a post
@@ -37,7 +38,16 @@ tags:
 
 - Raw HTML is allowed, including the theme's extra classes (`artquote`, `game`, `stfont`, `centerP`, …).
 - Code blocks (```js) are highlighted at build time with line numbers and a copy button.
-- Multi-page post: extra pages are separate files with `hidden: true` (e.g. `MERNP2.md`),
-  linked with a `<div class="pagination">…</div>` block at the end of each page.
+- Multi-page post: one file per page, all with the same `series` and their own `part`.
+  Pages after the first also get `hidden: true` so only page 1 is listed. The "1 2 3" links
+  at the bottom are generated:
+
+  ```yaml
+  series: "MERN"
+  part: 2
+  hidden: true
+  ```
+
+- Spacing comes from CSS; no need for empty `<p>&nbsp;</p>` paragraphs.
 
 Images go in `public/images/` and are referenced as `/images/name.webp`.

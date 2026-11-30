@@ -1,0 +1,17 @@
+---
+// Home page 2, 3, … (page 1 is index.astro). Only generated once there are more than PAGE_SIZE posts.
+import Home from '../../components/Home.astro';
+import { listedPosts, PAGE_SIZE, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await listedPosts();
+  const last = Math.ceil(posts.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, last - 1) }, (_, i) => {
+    const page = i + 2;
+    return { params: { page: String(page) }, props: { posts: posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), current: page, last } };
+  });
+}
+const { posts, current, last } = Astro.props as { posts: Post[]; current: number; last: number };
+---
+
+<Home posts={posts} current={current} last={last} />

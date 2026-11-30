@@ -1,6 +1,8 @@
 ---
 title: "入圍放視作品"
 date: "2023-05-01"
+series: "Vision"
+part: 1
 category: "作品"
 tags:
   - "遊戲製作"
@@ -21,19 +23,11 @@ tags:
 
 <!-- more -->
 
-<p>&nbsp;<br>&nbsp;</p>
-
 <p><img src="https://imgur.com/s8PvnmB.png" alt="封面" class="game"></p>
-
-<p>&nbsp;<br>&nbsp;</p>
 
 ## 預告片
 
-<p>&nbsp;</p>
-
 <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=kYfj5ekxF50" class="pre" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/1410822048/My-storehouse@main/PICT/vision.webp" alt="Binary Opposition"></a>
-
-<p>&nbsp;<br>&nbsp;</p>
 
 * * *
 
@@ -84,7 +78,3 @@ tags:
 ![腳色](/images/VISION/Allartist.webp)
 
 <ul class="artquote"><li><p><strong>哈汀(主角)</strong></p><img src="https://imgur.com/KO3NKV9.png" alt="主角" loading="lazy" decoding="async"><blockquote class="mapquote"><p>外表是一個小男孩，起初不知道自己的真實身分為人類的神</p></blockquote><hr></li><li><p><strong>小怪</strong></p><img src="https://imgur.com/ZBHU6Tj.png" alt="光鳥" loading="lazy" decoding="async"> <img src="https://imgur.com/p95UISf.png" alt="鼻涕怪" loading="lazy" decoding="async"><hr></li><li><p><strong>互動物件</strong></p><img src="https://imgur.com/JvdqIJL.png" alt="掩體" loading="lazy" decoding="async"><blockquote class="artquote"><p>掩體影子怪：可以抵擋一定程度光束攻擊的掩體</p></blockquote><hr></li><li><p><strong>BOSS</strong></p><img src="https://imgur.com/y2sdBBV.png" alt="光騎士" loading="lazy" decoding="async"><blockquote class="artquote"><p>光騎士：光神麾下的騎士</p></blockquote><hr><img src="https://imgur.com/3gpKsUl.png" alt="影子怪" loading="lazy" decoding="async"><blockquote class="artquote"><p>觸手影子怪：暗神麾下最強的手下，有堅硬的護盾</p></blockquote><hr><img src="https://imgur.com/oR9fz9G.png" alt="光BOSS" loading="lazy" decoding="async"><blockquote class="artquote"><p>『 無盡之光 』琉米那司：掌管光明的神。與暗神的戰爭是為了奪取奠基之石，成為主宰世界的霸主</p></blockquote><hr><img src="https://imgur.com/2qb0HQd.png" alt="暗BOSS" loading="lazy" decoding="async"><blockquote><p>『 深沉黑暗 』牧爾喀：掌管黑暗的神。與光神的戰爭是為了奪取奠基之石，成為主宰世界的霸主</p></blockquote></li></ul>
-
-<p>&nbsp;<br>&nbsp;</p>
-
-<div class="pagination"><a href="/2023/05/01/Vision/" class="page-link current">1</a> <a href="/2023/05/01/VisionP2/" class="page-link">2</a> <a href="/2023/05/01/VisionP3/" class="page-link">3</a></div>

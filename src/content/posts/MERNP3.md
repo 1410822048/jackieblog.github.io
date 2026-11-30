@@ -1,6 +1,8 @@
 ---
 title: "MERN 專案STEP"
 date: "2024-08-24"
+series: "MERN"
+part: 3
 hidden: true
 ---
 
@@ -53,8 +55,6 @@ export default App;
 * * *
 
 # 建立前後端橋樑
-
-<p>&nbsp;</p>
 
 ### 10\. 在 register-component.jsx 中設置註冊功能
 
@@ -272,10 +272,4 @@ const handleLogout = () => {
 };
 ```
 
-<p>&nbsp;<br>&nbsp;</p>
-
 <p class="centerP"><strong>恭喜完成全部設定</strong></p>
-
-<p>&nbsp;<br>&nbsp;</p>
-
-<div class="pagination"><a href="/2024/08/24/MERN/" class="page-link">1</a> <a href="/2024/08/24/MERNP2/" class="page-link">2</a> <a href="/2024/08/24/MERNP3/" class="page-link current">3</a></div>

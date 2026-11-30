@@ -1,6 +1,8 @@
 ---
 title: "入圍放視作品"
 date: "2023-05-01"
+series: "Vision"
+part: 2
 hidden: true
 ---
 
@@ -34,8 +36,6 @@ hidden: true
 
 <blockquote class="artquote"><p>關卡三(最終 BOSS)</p></blockquote>
 
-<p>&nbsp;<br>&nbsp;</p>
-
 #### 按鍵設置
 
 <img src="/images/VISION/Controller.webp" alt="手把設定" loading="lazy" decoding="async">
@@ -43,7 +43,3 @@ hidden: true
 #### 關卡設計與流程
 
 <img src="/images/VISION/process.webp" alt="流程圖" loading="lazy" decoding="async">
-
-<p>&nbsp;<br>&nbsp;</p>
-
-<div class="pagination"><a href="/2023/05/01/Vision/" class="page-link">1</a> <a href="/2023/05/01/VisionP2/" class="page-link current">2</a> <a href="/2023/05/01/VisionP3/" class="page-link">3</a></div>

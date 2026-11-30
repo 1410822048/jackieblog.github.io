@@ -1,6 +1,8 @@
 ---
 title: "MERN 專案STEP"
 date: "2024-08-24"
+series: "MERN"
+part: 2
 hidden: true
 ---
 
@@ -41,9 +43,7 @@ app.listen(PORT, () => {
 });
 ```
 
-<h1 class="stfont" id="如有設置-auth-外的-routes-未有則跳過"><a class="markdownIt-Anchor" href="#如有設置-auth-外的-routes-未有則跳過"></a>如有設置 auth 外的 routes ，未有則跳過</h1>
-
-<p>&nbsp;</p>
+<h1 class="stfont">如有設置 auth 外的 routes ，未有則跳過</h1>
 
 ### 9\. 用 JWT middleware 保護其他 Routes
 
@@ -79,8 +79,6 @@ router.post("/", async (req, res) => {
 * * *
 
 ## 前端 React 部分
-
-<p>&nbsp;</p>
 
 ### 1\. 創建 React 應用
 
@@ -213,5 +211,3 @@ export default authServiceInstance;
 ```
 
 > 💡 token 存在 localStorage 寫法最簡單，但如果網站有 XSS 漏洞，惡意程式就能讀到 token。正式上線的專案可以改用後端設定 httpOnly cookie 來存放。
-
-<div class="pagination"><a href="/2024/08/24/MERN/" class="page-link">1</a> <a href="/2024/08/24/MERNP2/" class="page-link current">2</a> <a href="/2024/08/24/MERNP3/" class="page-link">3</a></div>

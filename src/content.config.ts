@@ -10,9 +10,12 @@ const posts = defineCollection({
     date: z.coerce.date(),
     category: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    // Extra pages of a multi-page post (e.g. MERNP2): reachable via its pagination links, not listed anywhere.
+    // Extra pages of a multi-page post (e.g. MERNP2): reachable via its series links, not listed anywhere.
     hidden: z.boolean().default(false),
-  }),
+    // Multi-page post: pages sharing a series name get "1 2 3" links at the bottom, ordered by part.
+    series: z.string().optional(),
+    part: z.number().int().positive().optional(),
+  }).refine((d) => !d.series === !d.part, { message: 'series and part must be set together' }),
 });
 
 export const collections = { posts };

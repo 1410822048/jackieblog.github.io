@@ -1,6 +1,8 @@
 ---
 title: "MERN 專案STEP"
 date: "2024-08-24"
+series: "MERN"
+part: 1
 category: "教程"
 tags:
   - "MERN"
@@ -418,5 +420,3 @@ module.exports = router;
 ```js
 module.exports = { auth: require("./auth") };
 ```
-
-<div class="pagination"><a href="/2024/08/24/MERN/" class="page-link current">1</a> <a href="/2024/08/24/MERNP2/" class="page-link">2</a> <a href="/2024/08/24/MERNP3/" class="page-link">3</a></div>

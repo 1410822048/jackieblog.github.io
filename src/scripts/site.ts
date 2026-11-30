@@ -66,7 +66,7 @@ $('#home-info')?.addEventListener('click', () => window.scrollTo({ top: window.i
 // Image preview
 const preview = $('#preview')!;
 const previewImg = $<HTMLImageElement>('#preview-content')!;
-for (const img of document.querySelectorAll('img:not(#mascot img)'))
+for (const img of document.querySelectorAll<HTMLImageElement>('img:not(#mascot img)'))
   img.addEventListener('click', () => {
     previewImg.alt = img.alt;
     previewImg.src = img.src;
