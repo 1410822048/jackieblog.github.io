@@ -1,0 +1,6 @@
+---
+import Taxonomy from '../../components/Taxonomy.astro';
+import { allCategories, listedPosts } from '../../lib/posts';
+---
+
+<Taxonomy kind="categories" title="categories" names={allCategories(await listedPosts())} />

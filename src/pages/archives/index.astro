@@ -1,0 +1,6 @@
+---
+import Archives from '../../components/Archives.astro';
+import { listedPosts } from '../../lib/posts';
+---
+
+<Archives posts={await listedPosts()} />

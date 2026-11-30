@@ -1,0 +1,6 @@
+---
+import Article from '../layouts/Article.astro';
+import { Content, frontmatter } from '../content/about.md';
+---
+
+<Article title={frontmatter.title} date={new Date(frontmatter.date)} description="HenRs（張傑翔）：任職於中山醫學大學附設醫院人工智慧中心的全端工程師，擅長 Vue / Nuxt、React、Django、FastAPI、NestJS 與 LLM 應用整合。"><Content /></Article>

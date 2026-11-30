@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TimelineItem from './TimelineItem.astro';
+import { color, currentGradient, slugify, type Post } from '../lib/posts';
+interface Props {
+  kind: 'categories' | 'tags';
+  title: string;
+  names: string[];
+  current?: string;
+  posts?: Post[];
+}
+const { kind, title, names, current, posts = [] } = Astro.props;
+const icon = kind === 'tags' ? 'fa-tags' : 'fa-bookmark';
+---
+
+<Layout title={title}>
+  <div id="archives">
+    <div class="categories-tags">
+      {
+        names.map((n) => (
+          <span><a href={`/${kind}/${slugify(n)}/`} style={`background:${n === current ? currentGradient : color(n)}`}><span class="icon"><i class={`fa-solid ${icon} fa-fw`}></i> </span>{n} </a></span>
+        ))
+      }
+    </div>
+    {posts.map((p) => <TimelineItem post={p} />)}
+  </div>
+</Layout>

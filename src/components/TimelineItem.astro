@@ -1,0 +1,16 @@
+---
+import CategoryLink from './CategoryLink.astro';
+import Tags from './Tags.astro';
+import { fmtDate, postUrl, type Post } from '../lib/posts';
+const { post, searchable = false } = Astro.props as { post: Post; searchable?: boolean };
+const { title, date, category, tags } = post.data;
+---
+
+<div class="timeline" data-title={searchable ? title.toLowerCase().replace(/\s+/g, '') : undefined}>
+  <div class="timeline-tail"></div>
+  <div class="timeline-content">
+    <div class="item-time">{fmtDate(date)}</div>
+    <a href={postUrl(post)}><h3>{title}</h3></a>
+    <div class="info">{category && <CategoryLink name={category} />}{tags.length > 0 && <Tags tags={tags} />}</div>
+  </div>
+</div>

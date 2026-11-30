@@ -1,1 +1,0 @@
-mixins.crypto={data(){return{crypto:"",cryptoStatus:""}},watch:{crypto(t){var r=this.$refs.crypto,s=this.$refs.content,{encrypted:r,shasum:c}=r.dataset;try{var a=CryptoJS.AES.decrypt(r,t).toString(CryptoJS.enc.Utf8);CryptoJS.SHA256(a).toString()===c?(this.cryptoStatus="success",s.innerHTML=a,this.render()):this.cryptoStatus="failure"}catch{this.cryptoStatus="failure"}}}};

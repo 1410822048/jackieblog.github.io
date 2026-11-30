@@ -1,0 +1,13 @@
+---
+import Archives from '../../../components/Archives.astro';
+import { listedPosts, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await listedPosts();
+  const years = [...new Set(posts.map((p) => String(p.data.date.getUTCFullYear())))];
+  return years.map((year) => ({ params: { year }, props: { posts: posts.filter((p) => String(p.data.date.getUTCFullYear()) === year) } }));
+}
+const { posts } = Astro.props as { posts: Post[] };
+---
+
+<Archives posts={posts} />

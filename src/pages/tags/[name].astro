@@ -1,0 +1,13 @@
+---
+import Taxonomy from '../../components/Taxonomy.astro';
+import { allTags, listedPosts, slugify, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await listedPosts();
+  const names = allTags(posts);
+  return names.map((name) => ({ params: { name: slugify(name) }, props: { name, names, posts: posts.filter((p) => p.data.tags.includes(name)) } }));
+}
+const { name, names, posts } = Astro.props as { name: string; names: string[]; posts: Post[] };
+---
+
+<Taxonomy kind="tags" title={`Tags: ${name}`} names={names} current={name} posts={posts} />

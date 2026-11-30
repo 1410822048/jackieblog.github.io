@@ -1,0 +1,6 @@
+---
+import { color, slugify } from '../lib/posts';
+const { tags } = Astro.props as { tags: string[] };
+---
+
+<span class="tags"><span class="icon"><i class="fa-solid fa-tags fa-fw"></i> </span>{tags.map((t) => <span class="tag"><a href={`/tags/${slugify(t)}/`} style={`color:${color(t)}`}>{t} </a></span>)}</span>

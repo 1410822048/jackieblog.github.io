@@ -1,0 +1,277 @@
+---
+// Corner fox mascot (the old loading-screen GIF). Loads after the page, pops up to greet once per
+// visit, then peeks from the bottom edge. Click it for a random line plus a radar-style quick-nav.
+import { listedPosts, postUrl } from '../lib/posts';
+
+const posts = (await listedPosts()).map(postUrl);
+// Angles are CSS rotate() degrees: 180 = left of the fox, 270 = straight up. Inner ring: actions; outer ring: pages.
+const actions = [
+  { act: 'top', icon: 'fa-arrow-up', name: '回頂部', title: '回到頂部', color: '#66afef', angle: 200 },
+  { act: 'random', icon: 'fa-shuffle', name: '隨機', title: '隨機一篇文章', color: '#ff7d73', angle: 250 },
+];
+const links = [
+  { href: '/', icon: 'fa-house', name: '首頁', color: '#ffa2c4', angle: 185 },
+  { href: '/archives', icon: 'fa-box-archive', name: '文章', title: '所有文章', color: '#00bcd4', angle: 215 },
+  { href: '/tags', icon: 'fa-tags', name: '標籤', color: '#03a9f4', angle: 245 },
+  { href: '/about', icon: 'fa-id-card', name: '關於', title: '關於我', color: '#00a596', angle: 275 },
+];
+const style = (color: string, angle: number, ring: string, i: number) =>
+  `--c:${color};--a:${angle}deg;--r:var(${ring});--i:${i}`;
+---
+
+<div id="mascot" class="away" data-posts={JSON.stringify(posts)}>
+  <div class="bubble"><p class="line" aria-live="polite"></p></div>
+  <button type="button" class="fox" aria-label="小狐狸快速導覽" aria-expanded="false" aria-controls="mascot-radar">
+    <img alt="" width="300" height="300" />
+  </button>
+  <nav class="radar" id="mascot-radar" aria-label="快速導覽">
+    {actions.map((b, i) => <button type="button" data-act={b.act} title={b.title} style={style(b.color, b.angle, '--r1', i)}><i class={`fa-solid ${b.icon}`}></i>{b.name}</button>)}
+    {links.map((l, i) => <a href={l.href} title={l.title} style={style(l.color, l.angle, '--r2', i + 2)}><i class={`fa-solid ${l.icon}`}></i>{l.name}</a>)}
+  </nav>
+</div>
+
+<style is:global>
+  #mascot {
+    --r1: 105px; /* inner ring radius */
+    --r2: 175px; /* outer ring radius */
+    --btn: 52px;
+    --cx: 55px; /* fox centre, from the right edge of #mascot */
+    --cy: 46px; /* fox centre, from the bottom (fox is half-width up, minus its 8% drop) */
+    position: fixed;
+    right: 24px;
+    bottom: 0;
+    z-index: 1000; /* above content, below the menu (1004) and image preview (1005) */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+  #mascot .fox {
+    position: relative;
+    z-index: 1;
+    width: 110px;
+    height: 110px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  #mascot .fox img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+  #mascot.away .fox { transform: translateY(110%); }
+  #mascot.peek .fox { transform: translateY(42%); } /* ears and eyes show */
+  #mascot.peek .fox:hover,
+  #mascot .fox:focus-visible,
+  #mascot.show .fox { transform: translateY(8%); }
+  #mascot .fox:focus-visible { outline: 2px solid #66afef; outline-offset: -8px; border-radius: 50%; }
+
+  #mascot .bubble {
+    position: relative;
+    z-index: 2;
+    max-width: 220px;
+    margin-bottom: -4px;
+    padding: 10px 15px;
+    background: #fff;
+    border-radius: 15px 15px 0 15px;
+    box-shadow: 0 0 20px #d9d9d980;
+    color: #5c6b72;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+    transform-origin: bottom right;
+    transition: opacity 0.25s, transform 0.25s, margin 0.3s;
+  }
+  #mascot.talk .bubble { opacity: 1; transform: none; }
+  #mascot.open .bubble { margin-bottom: calc(var(--r2) - 30px); } /* sit above the radar */
+  #mascot .line { margin: 0; }
+
+  /* zero-size anchor at the fox's centre; everything in the radar is placed around it */
+  #mascot .radar {
+    position: absolute;
+    right: var(--cx);
+    bottom: var(--cy);
+    visibility: hidden;
+    transition: visibility 0.4s;
+  }
+  #mascot.open .radar { visibility: visible; transition: none; }
+  #mascot .radar::before,
+  #mascot .radar::after {
+    --size: calc(2 * var(--r2) + 2 * var(--btn));
+    content: '';
+    position: absolute;
+    left: calc(var(--size) / -2);
+    top: calc(var(--size) / -2);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.2);
+    transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+  /* the radar screen: frosted disc with two range rings; the viewport edges cut it into a partial circle */
+  #mascot .radar::before {
+    background:
+      radial-gradient(circle, transparent calc(var(--r1) - 1px), #66afef55 var(--r1), transparent calc(var(--r1) + 1.5px)),
+      radial-gradient(circle, transparent calc(var(--r2) - 1px), #66afef55 var(--r2), transparent calc(var(--r2) + 1.5px)),
+      radial-gradient(circle, #ffffffd9 calc(var(--size) / 2 - 1px), transparent calc(var(--size) / 2));
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 30px #d9d9d980;
+  }
+  /* the sweeping beam */
+  #mascot .radar::after {
+    background: conic-gradient(from 0deg, #66afef00 0deg, #66afef00 300deg, #66afef40 360deg);
+  }
+  #mascot.open .radar::before,
+  #mascot.open .radar::after { opacity: 1; transform: none; }
+  #mascot.open .radar::after { animation: radar-sweep 3s linear infinite; }
+  @keyframes radar-sweep {
+    to { transform: rotate(1turn); }
+  }
+
+  #mascot .radar a,
+  #mascot .radar button {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--btn) / -2);
+    top: calc(var(--btn) / -2);
+    width: var(--btn);
+    height: var(--btn);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 3px 10px #0000001f;
+    color: #fff;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 0;
+    /* slide out along its own ray from the fox */
+    transform: rotate(var(--a)) translateX(0) rotate(calc(-1 * var(--a))) scale(0.3);
+    transition: transform 0.25s, opacity 0.2s;
+  }
+  #mascot .radar i { font-size: 15px; }
+  #mascot.open .radar a,
+  #mascot.open .radar button {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))) scale(1);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 40ms), opacity 0.2s calc(var(--i) * 40ms);
+  }
+  #mascot.open .radar a:hover,
+  #mascot.open .radar button:hover,
+  #mascot .radar :focus-visible {
+    transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))) scale(1.12);
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+    transition-delay: 0s;
+  }
+  #mascot .radar [hidden] { display: none; }
+
+  @media (max-width: 900px) {
+    #mascot { right: 12px; --r1: 88px; --r2: 148px; --btn: 46px; --cx: 40px; --cy: 34px; }
+    #mascot .fox { width: 80px; height: 80px; }
+    #mascot .bubble { max-width: 170px; font-size: 13px; }
+    #mascot .radar a, #mascot .radar button { font-size: 10px; }
+    #mascot .radar i { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mascot .fox, #mascot .bubble, #mascot .radar *, #mascot .radar::before, #mascot .radar::after { transition: none !important; }
+    #mascot.open .radar::after { animation: none; }
+  }
+</style>
+
+<script>
+  const mascot = document.querySelector<HTMLElement>('#mascot')!;
+  const fox = mascot.querySelector<HTMLButtonElement>('.fox')!;
+  const img = fox.querySelector('img')!;
+  const line = mascot.querySelector<HTMLElement>('.line')!;
+  const topBtn = mascot.querySelector<HTMLButtonElement>('[data-act="top"]')!;
+  const posts: string[] = JSON.parse(mascot.dataset.posts!);
+
+  const greeting = '歡迎來到 HenRsの小窩！點我可以快速導覽喔 🦊';
+  const lines = ['想去哪裡呢？我帶你去！', '點點畫面會有煙火喔 🎆', '要看看我的作品嗎？', '慢慢逛，不急～', '程式碼右上角可以一鍵複製！', '嘿嘿，被你發現了 ✨'];
+  let last = -1;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const setOpen = (open: boolean) => {
+    clearTimeout(timer);
+    fox.setAttribute('aria-expanded', String(open));
+    mascot.className = open ? 'show talk open' : 'peek';
+  };
+
+  const say = (text: string, ms = 3000) => {
+    line.textContent = text;
+    setOpen(false);
+    mascot.className = 'show talk';
+    timer = setTimeout(() => (mascot.className = 'peek'), ms);
+  };
+
+  const openMenu = () => {
+    let i;
+    do i = Math.floor(Math.random() * lines.length);
+    while (i === last);
+    last = i;
+    line.textContent = lines[i];
+    topBtn.hidden = window.scrollY < 300; // nothing to scroll back to
+    setOpen(true);
+  };
+
+  const isOpen = () => mascot.classList.contains('open');
+
+  fox.addEventListener('click', () => (isOpen() ? setOpen(false) : openMenu()));
+
+  mascot.querySelector('.radar')!.addEventListener('click', (e) => {
+    const act = (e.target as HTMLElement).closest('button')?.dataset.act;
+    if (act === 'top') {
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      setOpen(false);
+    } else if (act === 'random') {
+      const others = posts.filter((p) => p !== location.pathname);
+      location.href = others[Math.floor(Math.random() * others.length)];
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !mascot.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      fox.focus();
+    }
+  });
+
+  // Greet only on the first page of a visit; later pages just peek.
+  const firstVisit = () => {
+    try {
+      if (sessionStorage.getItem('mascot-greeted')) return false;
+      sessionStorage.setItem('mascot-greeted', '1');
+    } catch {}
+    return true;
+  };
+
+  const start = () => {
+    img.onload = () => setTimeout(() => (firstVisit() ? say(greeting, 4000) : (mascot.className = 'peek')), 300);
+    img.src = '/images/loading.gif';
+  };
+  // decorative, so it waits until everything else has loaded
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+</script>

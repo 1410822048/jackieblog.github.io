@@ -1,0 +1,22 @@
+---
+import Layout from './Layout.astro';
+import CategoryLink from '../components/CategoryLink.astro';
+import Tags from '../components/Tags.astro';
+import { fmtDate } from '../lib/posts';
+interface Props {
+  title: string;
+  date: Date;
+  category?: string;
+  tags?: string[];
+  description?: string;
+}
+const { title, date, category, tags = [], description } = Astro.props;
+---
+
+<Layout title={title} description={description} type="article">
+  <div class="article">
+    <div><h1>{title}</h1></div>
+    <div class="info"><span class="date"><span class="icon"><i class="fa-solid fa-calendar fa-fw"></i> </span>{fmtDate(date)} </span>{category && <CategoryLink name={category} />}{tags.length > 0 && <Tags tags={tags} />}</div>
+    <div class="content"><slot /></div>
+  </div>
+</Layout>

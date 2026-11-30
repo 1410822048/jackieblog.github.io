@@ -1,0 +1,6 @@
+---
+import Taxonomy from '../../components/Taxonomy.astro';
+import { allTags, listedPosts } from '../../lib/posts';
+---
+
+<Taxonomy kind="tags" title="標籤" names={allTags(await listedPosts())} />

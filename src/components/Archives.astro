@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TimelineItem from './TimelineItem.astro';
+import type { Post } from '../lib/posts';
+const { posts } = Astro.props as { posts: Post[] };
+---
+
+<Layout title="Archives">
+  <div id="archives">
+    <input id="search-bar" class="input" placeholder="搜尋" />
+    <!-- oldest first in the DOM; the theme CSS (column-reverse) shows newest on top -->
+    <div id="timeline-wrap">{[...posts].reverse().map((p) => <TimelineItem post={p} searchable />)}</div>
+  </div>
+</Layout>

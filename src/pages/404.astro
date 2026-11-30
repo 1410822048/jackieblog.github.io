@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const links = [
+  { href: '/', icon: 'fa-house', name: '回首頁', color: '#ffa2c4' },
+  { href: '/archives', icon: 'fa-box-archive', name: '所有項目', color: '#00bcd4' },
+  { href: '/tags', icon: 'fa-tags', name: '標籤', color: '#03a9f4' },
+];
+---
+
+<Layout title="404" description="找不到這個頁面">
+  <div id="archives" class="not-found">
+    <img src="/images/loading.gif" alt="迷路的小狐狸" class="aboutgif" width="200" height="200" />
+    <h1>404</h1>
+    <p>小狐狸找遍了整個小窩，還是找不到這個頁面……<br />可能是網址打錯了，或是文章已經搬家了。</p>
+    <div class="categories-tags">
+      {links.map((l) => <span><a href={l.href} style={`background:${l.color}`}><span class="icon"><i class={`fa-solid ${l.icon} fa-fw`}></i> </span>{l.name} </a></span>)}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .not-found { text-align: center; }
+  .not-found .aboutgif { margin-top: 1rem; }
+  .not-found h1 { margin: 0; color: #66afef; font-size: 72px; }
+  .not-found p { margin: 10px 0 40px; color: #5c6b72; font-size: 16px; }
+</style>

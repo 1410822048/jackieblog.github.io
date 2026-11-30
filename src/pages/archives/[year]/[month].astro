@@ -1,0 +1,16 @@
+---
+import Archives from '../../../components/Archives.astro';
+import { listedPosts, postUrl, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await listedPosts();
+  const ym = (p: Post) => postUrl(p).split('/').slice(1, 3).join('/'); // "2024/08"
+  return [...new Set(posts.map(ym))].map((k) => {
+    const [year, month] = k.split('/');
+    return { params: { year, month }, props: { posts: posts.filter((p) => ym(p) === k) } };
+  });
+}
+const { posts } = Astro.props as { posts: Post[] };
+---
+
+<Archives posts={posts} />

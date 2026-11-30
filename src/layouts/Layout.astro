@@ -1,0 +1,92 @@
+---
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'highlight.js/styles/github.min.css';
+import '../styles/main.css';
+import Mascot from '../components/Mascot.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  home?: boolean;
+}
+const { title, description = '有關於『我』', type = 'website', home = false } = Astro.props;
+const fullTitle = title ? `${title} | HenRsの小窩` : 'HenRsの小窩';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/avatar.webp', Astro.site);
+const menu = [
+  { href: '/', icon: 'fa-house', name: '首頁' },
+  { href: '/about', icon: 'fa-id-card', name: '關於' },
+  { href: '/archives', icon: 'fa-box-archive', name: '項目' },
+  { href: '/categories', icon: 'fa-bookmark', name: '類別' },
+  { href: '/tags', icon: 'fa-tags', name: '標籤' },
+];
+---
+
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>{fullTitle}</title>
+    <meta name="author" content="HenRs" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content="HenRsの小窩" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/images/avatar-sm.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&display=swap" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <div id="layout">
+      <div id="menu" class:list={{ 'menu-color': home }}>
+        <nav id="desktop-menu">
+          <a class="title" href="/"><span>HENRSの小窩</span> </a>
+          {menu.map((m) => <a href={m.href}><i class={`fa-solid ${m.icon} fa-fw`}></i> <span>&ensp;{m.name}</span> </a>)}
+        </nav>
+        <nav id="mobile-menu">
+          <div class="title"><i class="fa-solid fa-bars fa-fw"></i> <span>&emsp;HENRSの小窩</span></div>
+          <div class="items" style="display:none">
+            {
+              menu.map((m) => (
+                <a href={m.href}>
+                  <div class="item">
+                    <div style="min-width:20px;max-width:50px;width:10%"><i class={`fa-solid ${m.icon} fa-fw`}></i></div>
+                    <div style="min-width:100px;max-width:150%;width:20%">{m.name}</div>
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </nav>
+      </div>
+      <div id="menu-curtain" style="display:none"></div>
+      <div id="main">
+        <slot />
+        <footer id="footer">
+          <div id="footer-wrap">
+            <div>&copy; 2024 - {new Date().getFullYear()} HenRsの小窩 <span id="footer-icon"><i class="fa-solid fa-font-awesome fa-fw"></i> </span>&commat;HenRs</div>
+            <div>Based on <a target="_blank" rel="noopener" href="https://astro.build">Astro</a> &amp; the <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a> design</div>
+          </div>
+        </footer>
+      </div>
+      <div id="preview" style="display:none"><img id="preview-content" alt="" /></div>
+    </div>
+    <Mascot />
+    <canvas id="fireworks" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:32767"></canvas>
+    <script>
+      import '../scripts/site.ts';
+      import '../scripts/fireworks.js';
+    </script>
+  </body>
+</html>
