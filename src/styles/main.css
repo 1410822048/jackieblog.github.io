@@ -130,12 +130,23 @@
   font-size: 18px;
 }
 
-#home-card #card-div .icon-links a:hover {
+#home-card #card-div .friend-links a:hover, #home-card #card-div .icon-links a:hover {
   color: #fff;
   background: #66afef;
 }
 
-#home-card #card-div .icon-links {
+#home-card #card-div .friend-links .friend-link {
+  margin-bottom: 5px;
+}
+
+#home-card #card-div .friend-links a {
+  color: #5c6b72;
+  border-radius: 5px;
+  padding: 8px 0;
+  display: block;
+}
+
+#home-card #card-div .friend-links, #home-card #card-div .icon-links {
   border-top: 1px solid #cdcdcd;
   width: 85%;
   margin: 10px auto;
@@ -612,11 +623,11 @@ body::-webkit-scrollbar-track {
   box-shadow: 1px 1px .75rem #ed6ea14d;
 }
 
-.icon-link a, .page-num {
+.friend-link a, .icon-link a, .page-num {
   transition: background .25s, color .25s;
 }
 
-.categories-tags a:hover, .go-post:hover, .icon-link a:hover, .page-num:hover {
+.categories-tags a:hover, .friend-link a:hover, .go-post:hover, .icon-link a:hover, .page-num:hover {
   opacity: 1;
 }
 
@@ -686,7 +697,7 @@ a {
   opacity: .8;
 }
 
-#home-head, #menu, .categories-tags a, .copycode, .go-post, .hljs-ln-numbers, .icon-link a, .language, .page-current, audio, button, iframe, img, video {
+#home-head, #menu, .categories-tags a, .copycode, .friend-link a, .go-post, .hljs-ln-numbers, .icon-link a, .language, .page-current, audio, button, iframe, img, video {
   user-select: none;
 }
 
